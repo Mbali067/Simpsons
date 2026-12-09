@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: simpsons-store-backend
+  profiles:
+    default: dev
+  config:
+    # Loads backend/.env (KEY=value lines) so ${DB_PASSWORD} etc. resolve.
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: jdbc:sqlserver://${DB_HOST:localhost}:${DB_PORT:1433};databaseName=${DB_NAME:SimpsonsStore};encrypt=true;trustServerCertificate=true
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none        # schema is owned by Flyway (src/main/resources/db/migration)
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # The database itself is created by the docker-compose "db-init" service (or manually, see README).
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 60
+  admin-seed:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  uploads:
+    dir: uploads
+  pricing:
+    uploaded-image-fee: 25.00
+  login:
+    max-failed-attempts: 5
+    lockout-minutes: 15

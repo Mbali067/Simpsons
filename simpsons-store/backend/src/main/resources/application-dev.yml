@@ -1,0 +1,10 @@
+# Local development only. Never activate the "dev" profile in production.
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    com.simpsonsstore: DEBUG
